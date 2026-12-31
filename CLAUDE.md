@@ -75,7 +75,7 @@ Front matter fields the theme reads:
 - `excerpt` - Shown on the homepage if there is no subtitle, and used as the search description if there is no `seo_description`
 - `seo_title` - Browser tab, search result and link-preview title. Falls back to `title`. Aim for under 60 characters
 - `seo_description` - Search and link-preview description. Aim for under 160 characters. Also works on pages
-- `tags` - Listed on the Topics page
+- `tags` - Shown at the end of the post, linking to the Topics page (`/tags/`), which is deliberately not in the top menu
 - `thumbnail-img` - Homepage image, cropped to 3:2. Also the link-preview image if there is no `share-img`
 - `share-img` - Link-preview image, ideally 1200x630. Pages with neither image use `/assets/common/share.png`
 - `gh-repo` - Adds a "Code on GitHub" link
