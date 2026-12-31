@@ -1,0 +1,30 @@
+---
+layout: base
+---
+<article>
+  <header class="title">
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="sub">{{ page.subtitle }}</p>{% endif %}
+    {% assign words = content | number_of_words %}
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time><span>{{ words | divided_by: 220 | at_least: 1 }} min read</span>{% if page.gh-repo %}<a href="https://github.com/{{ page.gh-repo }}">Code on GitHub</a>{% endif %}</p>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="In this post" hidden></nav>
+    <div class="prose">
+{{ content }}
+    <p class="topics">{% for t in page.tags %}<a href="/tags/#{{ t | slugify }}">{{ t }}</a>{% endfor %}</p>
+    </div>
+  </div>
+</article>
+<nav class="next" aria-label="More posts">
+  {% if page.previous %}<a href="{{ page.previous.url }}"><span>Previous post</span>{{ page.previous.title }}</a>{% endif %}
+  {% if page.next %}<a href="{{ page.next.url }}"><span>Next post</span>{{ page.next.title }}</a>{% endif %}
+</nav>
+<script src="/assets/js/post.js"></script>
+{% if content contains "language-mermaid" %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:false,theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'neutral',fontFamily:'Archivo, sans-serif'});
+document.fonts.ready.then(()=>mermaid.run({querySelector:'.language-mermaid'}));
+</script>
+{% endif %}

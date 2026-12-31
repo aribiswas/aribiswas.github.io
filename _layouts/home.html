@@ -1,0 +1,37 @@
+---
+layout: base
+---
+<section class="hero">
+  <div class="intro">
+    <h1>{{ site.title }}</h1>
+    <p>I'm {{ site.author }}, an engineer working through reinforcement learning, control theory and AI agents.</p>
+  </div>
+  <figure class="loop">
+    <svg id="plot" role="img" aria-label="Step response of a feedback controller"></svg>
+    <figcaption>
+      <label>Gain <input id="kp" type="range" min="1" max="30" step="0.5" value="9"></label>
+      <label>Damping <input id="kd" type="range" min="0" max="8" step="0.1" value="1.2"></label>
+      <output id="verdict" for="kp kd"></output>
+    </figcaption>
+  </figure>
+</section>
+<section class="posts" aria-label="Posts">
+{% for post in paginator.posts %}
+  <article{% if post.thumbnail-img %} class="pic"{% endif %}>
+    <div>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p>{{ post.subtitle | default: post.excerpt | strip_html }}</p>
+      {% assign words = post.content | number_of_words %}
+      <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time><span>{{ words | divided_by: 220 | at_least: 1 }} min read</span></p>
+    </div>
+    {% if post.thumbnail-img %}<img src="{{ post.thumbnail-img | relative_url }}" alt="" loading="lazy">{% endif %}
+  </article>
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+  <nav class="pages" aria-label="Pages">
+    {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path }}">Newer posts</a>{% endif %}
+    {% if paginator.next_page %}<a href="{{ paginator.next_page_path }}">Older posts</a>{% endif %}
+  </nav>
+{% endif %}
+</section>
+<script src="/assets/js/loop.js"></script>

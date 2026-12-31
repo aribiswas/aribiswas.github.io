@@ -18,7 +18,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Ari Biswas Blog
+title: Notes on AI, Robotics and Software Engineering
 author: Ari Biswas
 email: aribiswasblog@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
@@ -31,21 +31,7 @@ linkedin_username: biswasic
 
 # Build settings
 #theme: minima
-plugins:
-  - jekyll-paginate
-  - jekyll-gist
-  - jekyll-feed
-  - jekyll-include-cache
-  - jekyll-archives
-  - jekyll-seo-tag
 # mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-gist
-  - jekyll-feed
-  - jekyll-include-cache
-  - jekyll-archives
-  - jekyll-seo-tag
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to
@@ -67,7 +53,6 @@ whitelist:
 #   - vendor/ruby/
 #minima:
 #  skin: auto
-remote_theme: daattali/beautiful-jekyll@6.0.1
 
 ###############################################
 # --- List of links in the navigation bar --- #
@@ -327,7 +312,14 @@ exclude:
   - docs/
   - CLAUDE.md
   - SEO_IMPROVEMENTS.md
+  - progress.md
 
 plugins:
   - jekyll-paginate
   - jekyll-sitemap
+  - jekyll-feed
+
+# Link-preview image for pages without their own
+share-img: /assets/common/share.png
+
+repository: aribiswas/aribiswas.github.io

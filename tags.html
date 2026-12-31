@@ -1,0 +1,11 @@
+---
+layout: page
+title: Topics
+seo_description: Browse posts by Ari Biswas by topic, including reinforcement learning, robotics, control theory and MATLAB.
+permalink: /tags/
+---
+{% assign tags = site.tags | sort %}
+{% for t in tags %}
+<h2 id="{{ t[0] | slugify }}">{{ t[0] }}</h2>
+<ul>{% for p in t[1] %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+{% endfor %}

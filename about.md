@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+seo_description: Ari Biswas is an engineer who writes about AI agents, reinforcement learning, robotics and control theory.
 permalink: /about/
 ---
 

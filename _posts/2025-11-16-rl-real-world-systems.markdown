@@ -4,7 +4,7 @@ title: "Beyond the Game: Reinforcement Learning Augments Control"
 subtitle: "How RL is transitioning from virtual achievements to governing real-world systems"
 excerpt: "Reinforcement Learning is moving from Atari and AlphaGo to safety-critical systems in healthcare, energy, manufacturing, and aerospace. This article explores the deployment gap, technical challenges, and the fusion of RL with control theory that will define the next decade of automation."
 seo_title: "Reinforcement Learning in Real-World Systems: From Research to Production"
-seo_description: "How reinforcement learning is moving from games to real-world systems in energy, healthcare, robotics, and aerospace, and why hybrid control + learning is the pattern that actually deploys."
+seo_description: "Why reinforcement learning in energy, healthcare, robotics and aerospace works best alongside classical control, not in place of it."
 tags:
   [
     reinforcement-learning,
@@ -16,11 +16,13 @@ tags:
     aerospace,
     industrial-ai,
   ]
+thumbnail-img: assets/2025-11-16-rl-real-world-systems/pong.gif
+share-img: assets/2025-11-16-rl-real-world-systems/share.png
 date: 2025-11-16 10:00:00 -0500
 ext-js: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
 ---
 
-![Image](../assets/2025-11-16-rl-real-world-systems/pong.gif)
+![Atari Pong, with two paddles and a ball](../assets/2025-11-16-rl-real-world-systems/pong.gif)
 
 Reinforcement learning has a reputation problem. In the public imagination, it is still mostly about game‑playing agents that learn to beat Atari, Go, or Dota. Meanwhile, almost every physical system that matters - factories, aircraft, power grids, hospitals - runs on control theory and decades‑old feedback loops. Somewhere, a control room operator is watching a trend chart at 3 a.m., hoping the controller behaves; that is the world RL is trying to enter.
 

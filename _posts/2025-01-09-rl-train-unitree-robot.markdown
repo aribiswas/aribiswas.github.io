@@ -3,8 +3,8 @@ layout: post
 title: "Training a Unitree Quadruped Robot with MuJoCo and MATLAB: A Step-by-Step Guide"
 subtitle: A Beginner's Adventure into Robotics and AI
 excerpt: In this comprehensive guide, we explore the process of training a Unitree Go1 quadruped robot using reinforcement learning with MuJoCo and MATLAB. We cover prerequisites, creating simulation models, integrating environments, designing a Soft Actor-Critic (SAC) agent, and training and evaluating the RL agent. This post is perfect for beginners and experienced practitioners interested in robotics, reinforcement learning, and AI.
-seo_title: "Training a Unitree Quadruped Robot with MuJoCo and MATLAB: A Step-by-Step Guide"
-seo_description: explore the process of training a Unitree Go1 quadruped robot using reinforcement learning with MuJoCo and MATLAB.
+seo_title: "Train a Unitree Go1 Robot with MuJoCo and MATLAB"
+seo_description: Explore the process of training a Unitree Go1 quadruped robot using reinforcement learning with MuJoCo and MATLAB.
 gh-repo: aribiswas/mujoco-matlab
 gh-badge: [star, fork, follow]
 tags: [robotics, reinforcement learning, mujoco, gymnasium, MATLAB]
@@ -15,7 +15,7 @@ categories: jekyll update
 
 Reinforcement learning (RL) is like teaching your dog new tricks, but instead of treats, we use rewards and penalties. In this guide, we'll dive into training a reinforcement learning agent for a [Unitree Go1](https://shop.unitree.com/products/unitreeyushutechnologydog-artificial-intelligence-companion-bionic-companion-intelligent-robot-go1-quadruped-robot-dog?srsltid=AfmBOooQYhHjOGPmmBHsxa0tCq7TFbBD1LhzfeFh8-3tnSQ7xL1AHYbJ) quadruped robot using the [MuJoCo](https://mujoco.org/) physics engine for simulation and MATLAB's [Reinforcement Learning Toolbox](https://www.mathworks.com/products/reinforcement-learning.html) for training. Buckle up, it's going to be a fun ride!
 
-<p><div style="width:70%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-6.png" alt="rl_designer_app"/></div></p>
+<p><div style="width:70%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-6.png" alt="Unitree Go1 quadruped robot standing on a checkerboard floor in the MuJoCo simulator"/></div></p>
 
 ## Prerequisites
 
@@ -184,15 +184,15 @@ reinforcementLearningDesigner
 
 Import the environment in the app workspace. Click **_Import_** and choose the `env` object.
 
-<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-1.png" alt="rl_designer_app"/></div></p>
+<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-1.png" alt="Reinforcement Learning Designer app in MATLAB with no agents or environments loaded yet"/></div></p>
 
 Create an agent by clicking the **_New_** button under the **_Agent_** section. Select the **_SAC_** algorithm and a choice of hidden units (256), and click **_Ok_**.
 
-<p><div style="width:60%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-2.png" alt="new_agent"/></div></p>
+<p><div style="width:60%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-2.png" alt="Create agent dialog with the SAC algorithm selected and 256 hidden units"/></div></p>
 
 Analyze the actor and critic networks using the **_View Actor/Critic Model_** button. The following image shows the actor network responsible for computing actions. Typically, the network maps states to a probability distribution over actions. In the context of the SAC algorithm, the actor network outputs parameters of a stochastic policy, often modeled as a Gaussian distribution. This allows the agent to explore the action space effectively. The network usually consists of multiple layers, including input, hidden, and output layers, with the hidden layers employing activation functions like ReLU to introduce non-linearity and enable the network to learn complex state-action mappings.
 
-<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-3.png" alt="actor_model_structure"/></div></p>
+<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-3.png" alt="Actor network with 115 input features, two 256-unit layers, and mean and standard deviation outputs of size 12"/></div></p>
 
 Although the agent comes preconfigured with a default set of hyperparameters it may not be sufficient for this problem. Hyperparameter tuning can be challenging due to the complex interactions between parameters; a simplistic approach involves keeping the learning rates low, using gradient thresholding, employing a large batch size to stabilize gradients, and adjusting the learning frequency to allow for sufficient data collection between learning steps.
 
@@ -209,13 +209,13 @@ Under **_More Options_**:
 - Number of epochs `2`.
 - Warm start steps `1000`.
 
-<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-4.png" alt="hyperparameters"/></div></p>
+<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-4.png" alt="SAC agent hyperparameters, including a batch size of 300 and learning rates of 0.0005"/></div></p>
 
 ## Training the RL Agent
 
 With the simulation model and RL agent in place, we can start the training process. This involves running multiple episodes of the simulation, where the agent interacts with the environment and learns from the rewards it receives.
 
-<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-5.png" alt="train_tab"/></div></p>
+<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-5.png" alt="Train tab set to 10,000 episodes with a maximum episode length of 1,000"/></div></p>
 
 Navigate to the **_Train_** tab, and set the following training options:
 
@@ -226,7 +226,7 @@ Navigate to the **_Train_** tab, and set the following training options:
 
 Click the **_Train_** button to start training. Once the training is finished, **_Accept_** the training results in the app workspace.
 
-<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-7.png" alt="training"/></div></p>
+<p><div style="width:100%; margin:auto auto;"><img src="/assets/2025-01-09-rl-train-unitree-robot/img-7.png" alt="Training plot in which episode reward stays near zero until about episode 7,000, then climbs steeply through episode 10,000"/></div></p>
 
 {: .box-note}
 **Tip:** Save the app session after training to save progress. You can also reload the app session for later use.

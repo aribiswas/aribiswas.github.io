@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% include seo.html %}
+{% feed_meta %}
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% if site.gtag and jekyll.environment == "production" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.gtag }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.gtag }}');</script>
+{% endif %}
+</head>
+<body class="{{ page.layout }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">{{ site.author }}</a>
+  <nav aria-label="Main"><a href="/">Posts</a><a href="/tags/">Topics</a><a href="/about/">About</a></nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer>
+  <p>{{ site.author }} writes about AI, robotics and software engineering.</p>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+    <a href="https://twitter.com/{{ site.twitter_username }}">Twitter</a>
+    <a href="mailto:{{ site.email }}">Email</a>
+    <a href="/feed.xml">RSS</a>
+  </nav>
+</footer>
+{% if page.ext-js %}<script async src="{{ page.ext-js }}"></script>{% endif %}
+</body>
+</html>
