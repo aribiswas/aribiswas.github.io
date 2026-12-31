@@ -80,6 +80,7 @@ Front matter fields the theme reads:
 - `share-img` - Link-preview image, ideally 1200x630. Pages with neither image use `/assets/common/share.png`
 - `gh-repo` - Adds a "Code on GitHub" link
 - `ext-js` - URL of an extra script, such as MathJax
+- `canonical_url` - Set to the original URL if the post was first published elsewhere, such as Substack. Also add `sitemap: false`
 - `last_modified_at` - Optional modified date for structured data
 - `date` - `YYYY-MM-DD HH:MM:SS -OFFSET`
 

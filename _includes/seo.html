@@ -10,7 +10,7 @@ Search and link-preview tags. Reads seo_title, seo_description, share-img and th
 <meta name="description" content="{{ desc | escape_once }}">
 <meta name="author" content="{{ site.author }}">
 {% if page.url == "/404.html" %}<meta name="robots" content="noindex">
-{% else %}<link rel="canonical" href="{{ url }}">
+{% else %}<link rel="canonical" href="{{ page.canonical_url | default: url }}">
 {% endif %}<meta property="og:site_name" content="{{ site.title | escape_once }}">
 <meta property="og:title" content="{{ title | escape_once }}">
 <meta property="og:description" content="{{ desc | escape_once }}">
