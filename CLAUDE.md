@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a Jekyll-based personal blog and portfolio website for Ari Biswas, hosted on GitHub Pages. The site is called "Notes on AI, Robotics and Software Engineering". It uses a custom theme kept in this repo (no remote theme) and focuses on content related to artificial intelligence, robotics, reinforcement learning, and software engineering.
+This is a Jekyll-based personal blog and portfolio website for Ari Biswas, hosted on GitHub Pages. The site is called "Notes on AI, Controls and Software Engineering". It uses a custom theme kept in this repo (no remote theme) and focuses on content related to artificial intelligence, robotics, reinforcement learning, and software engineering.
 
 ## Voice & style guideline
 
